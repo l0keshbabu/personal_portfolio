@@ -1,50 +1,66 @@
-import Reveal from '../Reveal.jsx'
-import './Certifications.css'
+import Reveal from "../Reveal.jsx";
+import "./Certifications.css";
 
 const CERTS = [
   {
-    title: 'Python Full Stack Development Training',
-    issuer: 'Quality Thoughts Institute',
-    year: '2025',
+    title: "Microsoft Certified: Azure AI Fundamentals (AI-901)",
+    issuer: "Microsoft",
+    year: "2026",
     description:
-      'A comprehensive program focused on building end-to-end web applications, covering backend, frontend, and practical full-stack workflows.',
+      "A Microsoft certification validating foundational knowledge of artificial intelligence, machine learning, generative AI, and AI solutions using Microsoft Azure. Achieved an exam score of 916/1000.",
     points: [
-      'Backend development using Python and Django',
-      'Frontend development with HTML, CSS, and JavaScript',
-      'Database design and CRUD operations using MySQL',
-      'Understanding full-stack architecture and application flow',
+      "Understanding AI and machine learning concepts and workloads",
+      "Generative AI, large language models, and prompt engineering",
+      "Microsoft Foundry, AI agents, and model deployment",
+      "Azure AI services for language, speech, vision, and content understanding",
+      "Responsible AI principles and ethical AI development",
     ],
-    link: 'https://drive.google.com/file/d/1Ek62H3ENMFyKy788n9NFFY1Hdc3L3EQE/view?usp=sharing',
+    link: "YOUR_MICROSOFT_CREDENTIAL_URL",
   },
   {
-    title: 'Wipro TalentNext — Java Full Stack Development',
-    issuer: 'Wipro TalentNext',
-    year: '2024',
+    title: "Python Full Stack Development Training",
+    issuer: "Quality Thoughts Institute",
+    year: "2025",
     description:
-      'Foundational certification in full-stack development, focused on core Java, basic backend development, and frontend fundamentals.',
+      "A comprehensive program focused on building end-to-end web applications, covering backend, frontend, and practical full-stack workflows.",
     points: [
-      'Core Java concepts including OOP and exception handling',
-      'Introduction to backend development using Java and JDBC',
-      'Basics of HTML, CSS, and JavaScript for frontend development',
-      'Application flow and database connectivity using MySQL',
+      "Backend development using Python and Django",
+      "Frontend development with HTML, CSS, and JavaScript",
+      "Database design and CRUD operations using MySQL",
+      "Understanding full-stack architecture and application flow",
     ],
-    link: 'https://drive.google.com/file/d/1qy_LbLAPemi85nzFq307HQX9eXpG46IN/view?usp=drive_link',
+    link: "https://drive.google.com/file/d/1Ek62H3ENMFyKy788n9NFFY1Hdc3L3EQE/view?usp=sharing",
   },
-{
-  title: 'Oracle Cloud Infrastructure 2025 Certified AI Foundations Associate',
-  issuer: 'Oracle University',
-  year: '2025',
-  description:
-  'Foundational certification covering AI concepts, Generative AI, Large Language Models (LLMs), and Oracle Cloud AI services.',
-  points: [
-    'Fundamentals of Artificial Intelligence and Machine Learning',
-    'Generative AI concepts, Large Language Models (LLMs), and Prompt Engineering',
-    'Oracle Cloud Infrastructure (OCI) AI services and use cases',
-    'Responsible AI principles and practical AI applications',
-  ],
-  link: 'https://drive.google.com/file/d/1thz6BOjQTZhenypA3CRQmtmYPGyMZYlY/view',
-},
-]
+  {
+    title: "Wipro TalentNext — Java Full Stack Development",
+    issuer: "Wipro TalentNext",
+    year: "2024",
+    description:
+      "Foundational certification in full-stack development, focused on core Java, basic backend development, and frontend fundamentals.",
+    points: [
+      "Core Java concepts including OOP and exception handling",
+      "Introduction to backend development using Java and JDBC",
+      "Basics of HTML, CSS, and JavaScript for frontend development",
+      "Application flow and database connectivity using MySQL",
+    ],
+    link: "https://drive.google.com/file/d/1qy_LbLAPemi85nzFq307HQX9eXpG46IN/view?usp=drive_link",
+  },
+  {
+    title:
+      "Oracle Cloud Infrastructure 2025 Certified AI Foundations Associate",
+    issuer: "Oracle University",
+    year: "2025",
+    description:
+      "Foundational certification covering AI concepts, Generative AI, Large Language Models (LLMs), and Oracle Cloud AI services.",
+    points: [
+      "Fundamentals of Artificial Intelligence and Machine Learning",
+      "Generative AI concepts, Large Language Models (LLMs), and Prompt Engineering",
+      "Oracle Cloud Infrastructure (OCI) AI services and use cases",
+      "Responsible AI principles and practical AI applications",
+    ],
+    link: "https://drive.google.com/file/d/1thz6BOjQTZhenypA3CRQmtmYPGyMZYlY/view",
+  },
+];
 
 function Certifications() {
   return (
@@ -82,7 +98,11 @@ function Certifications() {
                 </ul>
 
                 <span className="cert-card__cta">
-                  View certificate <i className="fa-solid fa-arrow-up-right-from-square" aria-hidden="true" />
+                  View certificate{" "}
+                  <i
+                    className="fa-solid fa-arrow-up-right-from-square"
+                    aria-hidden="true"
+                  />
                 </span>
               </a>
             </Reveal>
@@ -90,7 +110,7 @@ function Certifications() {
         </div>
       </div>
     </section>
-  )
+  );
 }
 
-export default Certifications
+export default Certifications;
