@@ -1,5 +1,6 @@
 import Reveal from "../Reveal.jsx";
 import "./Certifications.css";
+import { useState } from "react";
 
 const CERTS = [
   {
@@ -63,6 +64,8 @@ const CERTS = [
 ];
 
 function Certifications() {
+  const [showAll, setShowAll] = useState(false);
+
   return (
     <section id="certs" className="section certs">
       <div className="section-inner">
@@ -71,9 +74,16 @@ function Certifications() {
           <h2 className="section-title">Credentials &amp; training</h2>
         </Reveal>
 
-        <div className="certs__grid">
+        <div
+          id="certifications-grid"
+          className={`certs__grid ${showAll ? "certs__grid--expanded" : ""}`}
+        >
           {CERTS.map((cert, i) => (
-            <Reveal delay={0.07 * i} key={cert.title}>
+            <Reveal
+              delay={0.07 * (i % 3)}
+              key={cert.title}
+              className={i >= 3 ? "cert-card--extra" : ""}
+            >
               <a
                 href={cert.link}
                 target="_blank"
@@ -108,6 +118,26 @@ function Certifications() {
             </Reveal>
           ))}
         </div>
+
+        {CERTS.length > 3 && (
+          <div className="certs__actions">
+            <button
+              type="button"
+              className="certs__toggle"
+              onClick={() => setShowAll((prev) => !prev)}
+              aria-expanded={showAll}
+              aria-controls="certifications-grid"
+            >
+              {showAll ? "Show less" : "View more"}
+              <i
+                className={`fa-solid ${
+                  showAll ? "fa-chevron-up" : "fa-chevron-down"
+                }`}
+                aria-hidden="true"
+              />
+            </button>
+          </div>
+        )}
       </div>
     </section>
   );
