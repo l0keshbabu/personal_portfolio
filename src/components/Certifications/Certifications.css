@@ -137,7 +137,7 @@ width: 100%;
    ============================== */
 
 .certs__actions {
-  display: none;
+  display: flex;
   justify-content: flex-end;
   margin-top: 22px;
 }
@@ -180,11 +180,17 @@ width: 100%;
 /* Desktop-only expand / collapse */
 
 @media (min-width: 981px) {
-  .certs__grid:not(.certs__grid--expanded) > .cert-card--extra {
+  .certs__grid:not(.certs__grid--expanded) > :nth-child(n+4) {
     display: none;
   }
 
   .certs__actions {
     display: flex;
+  }
+}
+
+@media (max-width: 980px) {
+  .certs__grid:not(.certs__grid--expanded) > :nth-child(n+3) {
+    display: none;
   }
 }
