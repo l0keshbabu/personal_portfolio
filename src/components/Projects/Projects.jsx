@@ -20,13 +20,14 @@ const PROJECTS = [
     github: 'https://github.com/l0keshbabu/smart-stress-monitoring-system',
   },
   {
-    title: 'ToDo List Application',
-    year: '2024',
-    description:
-      'A beginner-level task manager built with Java, JSP, JDBC, and MySQL — supporting registration, login, and full CRUD task management. Focused on server-side rendering, database connectivity, session management, and the DAO pattern.',
-    tags: ['Java', 'JSP', 'MySQL'],
-    github: 'https://github.com/l0keshbabu/todo-list-jsp',
-  },
+  title: 'TFI Endgame',
+  year: '2026',
+  description:
+    'An interactive Telugu cinema-themed word guessing game built with React and Vite. Features dynamic movie selection, hero elimination, physical and virtual keyboard support, streak tracking, sound controls, animated film strips, and responsive navigation. Focused on React hooks, state management, conditional rendering, localStorage, and responsive UI design.',
+  tags: ['React', 'Vite', 'JavaScript', 'CSS'],
+  github: 'https://github.com/l0keshbabu/tfi-endgame',
+  live: 'https://tfi-endgame.vercel.app/',
+},
   {
     title: 'ToDo List Application',
     year: '2024',
@@ -35,14 +36,7 @@ const PROJECTS = [
     tags: ['Java', 'JSP', 'MySQL'],
     github: 'https://github.com/l0keshbabu/todo-list-jsp',
   },
-   {
-    title: 'Smart Stress Monitoring System',
-    year: '2025',
-    description:
-      'An IoT-based stress monitoring system using EMG and GSR sensors, logging real-time physiological data to Google Sheets. Isolation Forest and Autoencoders detect abnormal stress patterns, while XGBoost predicts stress-related disorders from the collected sensor data.',
-    tags: ['IoT', 'Machine Learning', 'XGBoost'],
-    github: 'https://github.com/l0keshbabu/smart-stress-monitoring-system',
-  },
+  
 ]
 
 
