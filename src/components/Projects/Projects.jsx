@@ -1,5 +1,6 @@
 import Reveal from '../Reveal.jsx'
 import './Projects.css'
+import { useState } from 'react'
 
 const PROJECTS = [
   {
@@ -26,9 +27,28 @@ const PROJECTS = [
     tags: ['Java', 'JSP', 'MySQL'],
     github: 'https://github.com/l0keshbabu/todo-list-jsp',
   },
+  {
+    title: 'ToDo List Application',
+    year: '2024',
+    description:
+      'A beginner-level task manager built with Java, JSP, JDBC, and MySQL — supporting registration, login, and full CRUD task management. Focused on server-side rendering, database connectivity, session management, and the DAO pattern.',
+    tags: ['Java', 'JSP', 'MySQL'],
+    github: 'https://github.com/l0keshbabu/todo-list-jsp',
+  },
+   {
+    title: 'Smart Stress Monitoring System',
+    year: '2025',
+    description:
+      'An IoT-based stress monitoring system using EMG and GSR sensors, logging real-time physiological data to Google Sheets. Isolation Forest and Autoencoders detect abnormal stress patterns, while XGBoost predicts stress-related disorders from the collected sensor data.',
+    tags: ['IoT', 'Machine Learning', 'XGBoost'],
+    github: 'https://github.com/l0keshbabu/smart-stress-monitoring-system',
+  },
 ]
 
+
 function Projects() {
+  const [showAll, setShowAll] = useState(false)
+
   return (
     <section id="projects" className="section projects">
       <div className="section-inner">
@@ -37,15 +57,28 @@ function Projects() {
           <h2 className="section-title">Things I've built</h2>
         </Reveal>
 
-        <div className="projects__grid">
+        <div
+          id="projects__grid"
+          className={`projects__grid ${
+            showAll ? "projects__grid--expanded" : ""
+          }`}
+        >
           {PROJECTS.map((project, i) => (
-            <Reveal delay={0.07 * i} key={project.title} className="project-card">
+            <Reveal
+              delay={0.07 * (i % 3)}
+              key={`${project.title}-${i}`}
+              className="project-card"
+            >
               <div className="project-card__head">
                 <h3>{project.title}</h3>
-                <span className="project-card__year">{project.year}</span>
+                <span className="project-card__year">
+                  {project.year}
+                </span>
               </div>
 
-              <p className="project-card__desc">{project.description}</p>
+              <p className="project-card__desc">
+                {project.description}
+              </p>
 
               <div className="project-card__footer">
                 <div className="project-card__tags">
@@ -53,6 +86,7 @@ function Projects() {
                     <span key={tag}>{tag}</span>
                   ))}
                 </div>
+
                 <a
                   href={project.github}
                   target="_blank"
@@ -60,15 +94,46 @@ function Projects() {
                   className="project-card__link"
                   aria-label={`View ${project.title} on GitHub`}
                 >
-                  <i className="fa-brands fa-github" aria-hidden="true" />
+                  <i
+                    className="fa-brands fa-github"
+                    aria-hidden="true"
+                  />
                 </a>
               </div>
             </Reveal>
           ))}
         </div>
+
+        {PROJECTS.length > 2 && (
+          <div
+            className={`projects__actions ${
+              PROJECTS.length === 3
+                ? "projects__actions--small-screens"
+                : ""
+            }`}
+          >
+            <button
+              type="button"
+              className="projects__toggle"
+              onClick={() => setShowAll((prev) => !prev)}
+              aria-expanded={showAll}
+              aria-controls="projects__grid"
+            >
+              {showAll ? "Show less" : "View more"}
+
+              <i
+                className={`fa-solid ${
+                  showAll ? "fa-chevron-up" : "fa-chevron-down"
+                }`}
+                aria-hidden="true"
+              />
+            </button>
+          </div>
+        )}
       </div>
     </section>
   )
 }
 
 export default Projects
+
